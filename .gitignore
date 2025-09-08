@@ -1,3 +1,6 @@
+# Log files
+logs/
+*.log
 # Node.js dependencies
 node_modules/
 
