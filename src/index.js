@@ -16,7 +16,6 @@ app.use(
 );
 
 app.use("/", router);
-
 app.use(errorHandler);
 
 app.listen(PORT, () => {

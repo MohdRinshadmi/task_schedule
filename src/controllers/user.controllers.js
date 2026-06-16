@@ -41,6 +41,7 @@ export const editTask = (req, res) => {
   const { name, schedule, description } = req.body; // Destructure request body
 
   const task = tasks.find((t) => t.id === parseInt(id)); // Find task by ID
+  logger.debug(`Task lookup for id=${id}:`, task); // Log the found task for debugging
   if (!task) {
     // If task not found
     return res.status(404).json({ error: 1001 }); // Return 404 error
@@ -84,12 +85,15 @@ export const getAllTasks = (req, res) => {
 }; // function end
 
 export const getTaskById = (req, res) => {
+    console.log("getTaskById", req.params?.id);
+    
   // Get task by ID
-  const { id } = req.params; // Get task ID from URL parameters
+    const { id } = req.params; // Get task ID from URL parameters
+    logger.debug(`Task lookup for id=${id}:`, task); // Log the found task for debugging
   const task = tasks.find((t) => t.id === parseInt(id)); // Find task by ID
   if (!task) {
     // If task not found
-    return res.status(404).json({ error: 1001 }); // Return 404 error
+    return res.status(404).json({ error: "Task not found" }); // Return 404 error
   }
   res.json(task); // Return found task as JSON
 }; // function end
